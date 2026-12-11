@@ -1,0 +1,30 @@
+name: session-wakeup
+version: 1.0.0
+description: "Self-scheduled same-session wakeups for Hermes Agent. Lets the agent arm, update, list, or cancel timers and interval watches that resume the exact same conversation with full context intact."
+author: "ofvcode"
+license: MIT
+homepage: "https://github.com/ofvcode/hermes-session-wakeup"
+tags:
+  - wakeup
+  - scheduler
+  - timer
+  - reminder
+  - session
+  - autonomous
+provides_tools:
+  - session_wakeup
+provides_hooks:
+  - post_gateway_admission
+  - pre_llm_call
+  - on_session_reset
+  - on_session_delete
+config_schema:
+  db_path:
+    type: str
+    description: "Optional custom path to the SQLite wakeups database (defaults to $HERMES_HOME/session_wakeups.db)."
+  grace_seconds:
+    type: float
+    description: "Catch-up window in seconds for wakeups missed during downtime (default: 1800)."
+  default_max_hops:
+    type: int
+    description: "Default max self-chained wakeup hops without a user reply (default: 15, max: 48)."
